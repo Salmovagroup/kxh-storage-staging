@@ -188,17 +188,14 @@ export async function getAdminBillings({
         include: {
             order: {
                 include: {
-                    customer:
-                        true,
+                    customer: true,
+                    
                 },
             },
-
             payments: {
                 orderBy: {
-                    createdAt:
-                        "desc",
+                    createdAt: "desc",
                 },
-
                 take: 1,
             },
         },
@@ -385,6 +382,96 @@ export async function sendBillingPaymentLink(
             error:
                 error?.message ??
                 "Failed to send payment link.",
+        };
+    }
+}
+
+export async function updateBillingAmount(
+    billingScheduleId: string,
+    amountMinor: number
+) {
+    try {
+       
+        if (
+            !Number.isInteger(amountMinor) ||
+            amountMinor <= 0 ||
+            amountMinor > 2147483647
+        ) {
+            throw new Error("Invalid billing amount.");
+        }
+
+        await prisma.$transaction(async (tx) => {
+            const billing =
+                await tx.orderBillingSchedule.findUnique({
+                    where: {
+                        id: billingScheduleId,
+                    },
+                });
+
+            if (!billing) {
+                throw new Error("Billing record not found.");
+            }
+
+            if (
+                billing.status !==
+                BillingScheduleStatus.SCHEDULED
+            ) {
+                throw new Error(
+                    "Only scheduled billings can be modified."
+                );
+            }
+
+            if (
+                billing.stripeCheckoutSessionId ||
+                billing.stripePaymentIntentId ||
+                billing.reminderSentAt
+            ) {
+                throw new Error(
+                    "A payment request has already been issued."
+                );
+            }
+
+            const result =
+                await tx.orderBillingSchedule.updateMany({
+                    where: {
+                        id: billingScheduleId,
+                        status: BillingScheduleStatus.SCHEDULED,
+                        stripeCheckoutSessionId: null,
+                        stripePaymentIntentId: null,
+                        reminderSentAt: null,
+                    },
+                    data: {
+                        amountMinor,
+                    },
+                });
+
+            if (result.count !== 1) {
+                throw new Error(
+                    "Billing record has changed."
+                );
+            }
+        }, {
+            isolationLevel: "Serializable",
+        });
+
+        revalidatePath("/admin/billings");
+
+        revalidatePath(
+            `/admin/billings/${billingScheduleId}`
+        );
+
+        return {
+            success: true,
+        };
+    } catch (error) {
+        console.error("[updateBillingAmount]", error);
+
+        return {
+            success: false,
+            error:
+                error instanceof Error
+                    ? error.message
+                    : "Failed to update billing amount.",
         };
     }
 }

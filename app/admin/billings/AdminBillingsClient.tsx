@@ -15,6 +15,7 @@ import { toast } from "sonner";
 
 import {
     getAdminBillings,
+    updateBillingAmount,
 } from "./actions";
 
 import {
@@ -304,6 +305,44 @@ export default function AdminBillingsClient() {
     ] =
         useState("");
 
+
+    const [editingBilling, setEditingBilling] = useState<BillingRow | null>(null);
+    const [newAmount, setNewAmount] = useState("");
+    const [saving, setSaving] = useState(false);
+
+    function openAmountEditor(billing: BillingRow) {
+        setNewAmount((billing.amountMinor / 100).toFixed(2));
+        setEditingBilling(billing);
+    }
+
+    async function saveBillingAmount() {
+        if (!editingBilling || saving) return;
+        const value = newAmount.trim();
+        const amountMinor = Math.round(Number(value) * 100);
+        if (!/^\d+(\.\d{1,2})?$/.test(value) ||
+            !Number.isSafeInteger(amountMinor) ||
+            amountMinor <= 0 || amountMinor > 2147483647) {
+            toast.error("Enter a valid billing amount.");
+            return;
+        }
+        setSaving(true);
+        try {
+            const result = await updateBillingAmount(editingBilling.id, amountMinor);
+            if (!result.success) {
+                toast.error(result.error || "Failed to update billing amount.");
+                return;
+            }
+            setBillings(previous => previous.map(item =>
+                item.id === editingBilling.id ? { ...item, amountMinor } : item
+            ));
+            setEditingBilling(null);
+            toast.success("Billing amount updated.");
+        } catch {
+            toast.error("Failed to update billing amount.");
+        } finally {
+            setSaving(false);
+        }
+    }
 
     const options =
         useMemo(() => {
@@ -632,6 +671,12 @@ export default function AdminBillingsClient() {
                                             billing.status !==
                                                 BillingScheduleStatus.CANCELED;
 
+                                        const canChangeAmount =
+                                            billing.status === BillingScheduleStatus.SCHEDULED &&
+                                            !billing.stripeCheckoutSessionId &&
+                                            !billing.stripePaymentIntentId &&
+                                            !billing.reminderSentAt;
+
                                         return (
                                             <tr
                                                 key={
@@ -790,6 +835,16 @@ export default function AdminBillingsClient() {
                                                         </Link>
 
 
+                                                        {canChangeAmount && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => openAmountEditor(billing)}
+                                                                className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+                                                            >
+                                                                Change Amount
+                                                            </button>
+                                                        )}
+
                                                         {canSend && (
                                                             <SendBillingLinkButton
                                                                 billingScheduleId={
@@ -835,6 +890,36 @@ export default function AdminBillingsClient() {
                 </div>
             </div>
 
+            {editingBilling && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
+                    <form
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="change-billing-title"
+                        onSubmit={e => { e.preventDefault(); void saveBillingAmount(); }}
+                        onKeyDown={e => { if (e.key === "Escape" && !saving) setEditingBilling(null); }}
+                        className="w-full max-w-md space-y-4 rounded-2xl bg-white p-5 shadow-xl"
+                    >
+                        <h2 id="change-billing-title" className="text-lg font-bold text-slate-900">Change Billing Amount</h2>
+                        <p className="text-sm text-slate-500">
+                            Order #{editingBilling.order.orderNumber} · Month {editingBilling.installmentNumber}
+                        </p>
+                        <div className="rounded-xl bg-slate-50 p-4">
+                            <p className="text-xs text-slate-500">Current amount</p>
+                            <p className="text-xl font-bold">{formatMoney(editingBilling.amountMinor, editingBilling.order.currency)}</p>
+                        </div>
+                        <label htmlFor="new-billing-amount" className="block text-sm font-semibold">New amount ({editingBilling.order.currency})</label>
+                        <input id="new-billing-amount" autoFocus required type="number" min="0.01" step="0.01"
+                            value={newAmount} disabled={saving} onChange={e => setNewAmount(e.target.value)}
+                            className="h-11 w-full rounded-xl border border-slate-200 px-3 outline-none focus:border-black" />
+                        <p className="text-xs text-slate-500">Only the selected scheduled installment amount will change.</p>
+                        <div className="flex justify-end gap-2">
+                            <button type="button" disabled={saving} onClick={() => setEditingBilling(null)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold">Cancel</button>
+                            <button type="submit" disabled={saving} className="rounded-lg bg-black px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{saving ? "Saving..." : "Save Changes"}</button>
+                        </div>
+                    </form>
+                </div>
+            )}
         </main>
     );
 }
