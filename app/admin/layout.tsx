@@ -37,13 +37,14 @@ function AdminNav() {
       label: "Discounts",
     },
     {
+      href: "/admin/invoices",
+      label: "Invoices",
+    },
+    {
       href: "/admin/settings",
       label: "Settings",
     },
-    {
-      href: "/admin/invoices",
-      label: "Invoices",
-    }
+    
   ];
 
   return (
