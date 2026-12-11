@@ -1,7 +1,5 @@
 import type { BlogPostData } from "./seo-types";
 
-const DATE = "2026-12-11";
-
 export const blogPostsDec2026: BlogPostData[] = [
   {
     slug: "how-much-storage-space-do-i-need",
@@ -11,8 +9,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "A practical guide to working out how much storage space you need in London, room by room, and how to avoid paying for space you do not use.",
     excerpt:
       "Guessing your storage size usually means paying for too much. Here is a simple room by room way to work out what you really need.",
-    datePublished: DATE,
-    readMinutes: 5,
+    datePublished: "2026-12-11",
+    readMinutes: 7,
     image: {
       src: "/images/warehouse-storage/warehouse-hero.webp",
       alt: "Racking with stored boxes and furniture in a London storage warehouse",
@@ -74,6 +72,52 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "Measure the big items, estimate the rest",
+        paragraphs: [
+          "You do not need to measure every object you own. Measure only the largest pieces: the sofa, the bed, the wardrobe, the dining table and any white goods. Note the width, depth and height of each. These few items decide most of the volume, and they are also the ones that affect how a van is loaded and whether anything needs to be dismantled.",
+          "For everything else, think in boxes. A standard bookshelf fills about three small boxes. A double wardrobe of clothes fills three or four large boxes, or two wardrobe boxes if you want items to stay on hangers. A typical kitchen for two people fills six to eight medium boxes once plates, pans, glasses and small appliances are wrapped.",
+        ],
+      },
+      {
+        heading: "A quick way to sense check your list",
+        paragraphs: [
+          "Once the list is written, imagine everything pushed tightly into one corner of a room and stacked to head height. A student room of belongings usually covers about the floor area of a single bed. A one bedroom flat covers roughly the area of a small box room. A three bedroom house usually needs the floor area of a single garage. If your mental picture is far bigger than that, look again at what you are counting.",
+          "Another useful check is the van test. The contents of a studio or small one bedroom flat normally fit in one medium van load. A two bedroom flat usually fills a large van. A family house often needs more than one load. If you know what size van your last move needed, you already have a good guide to your storage volume.",
+        ],
+      },
+      {
+        heading: "Awkward items that change the picture",
+        paragraphs: [
+          "Some belongings take far more space than their size suggests because nothing can be stacked on or inside them.",
+        ],
+        bullets: [
+          "Sofas, especially corner sofas that do not split",
+          "Glass tables, large mirrors and framed artwork",
+          "Exercise bikes, treadmills and other gym equipment",
+          "Pianos, large plants in pots and garden furniture",
+          "Mattresses, which should be stored flat for long periods",
+        ],
+      },
+      {
+        heading: "Short term and long term needs are different",
+        paragraphs: [
+          "If you are storing for a few weeks during a move, everything goes in and everything comes out together, so the only question is total volume. If you are storing for a year or more, think about access. Items you may want back early, such as seasonal clothes or a child's bike, should be listed separately so they can be returned without disturbing the rest. See [short term storage in London](/short-term-storage-london) and [long term storage in London](/long-term-storage-london) for how the two approaches differ.",
+        ],
+      },
+      {
+        heading: "Common mistakes to avoid",
+        paragraphs: [
+          "A few errors come up again and again when people estimate their own storage.",
+        ],
+        bullets: [
+          "Counting furniture but forgetting what is inside it",
+          "Assuming boxes will be half empty, which wastes space and causes crushing",
+          "Leaving out the hallway, bathroom, balcony and loft",
+          "Guessing the storage period too short and then rushing a decision later",
+          "Choosing a size by price alone instead of by a written list",
+        ],
+      },
+      {
         heading: "Getting an accurate quote",
         paragraphs: [
           "Send your list with your quote request and mention anything heavy, fragile or awkward. If you are not sure about box numbers, say so and give your best estimate. It is easy to adjust before collection day.",
@@ -115,8 +159,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "Your options for storing suitcases and baggage in London for weeks or months, from station left luggage to collection based storage, and how to choose.",
     excerpt:
       "Station lockers are fine for an afternoon. If you need to store suitcases for a month or more, these are the options that make sense.",
-    datePublished: DATE,
-    readMinutes: 5,
+    datePublished: "2026-12-10",
+    readMinutes: 7,
     image: {
       src: "/images/student-storage-london/student-storage-collection.webp",
       alt: "Suitcases and boxes being collected for long term luggage storage in London",
@@ -165,6 +209,51 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "What does long term luggage storage cost",
+        paragraphs: [
+          "Prices change often and vary by provider, so always check current rates. The structure of the price matters more than the headline figure. Daily services charge per bag for every day, which is good value for one bag for one afternoon and poor value for four bags for eight weeks. Lockers and units charge by size for each week, whether or not you fill them. Collection based services usually quote on the number of items, the storage period and your addresses.",
+          "To compare fairly, work out the total for your real situation: number of bags, multiplied by the number of days or weeks, plus the cost and time of getting the bags there and back. For anything longer than a couple of weeks, the cheapest daily rate is rarely the cheapest total.",
+        ],
+      },
+      {
+        heading: "Security and what to ask",
+        paragraphs: [
+          "Whichever option you choose, ask a few simple questions before handing over your bags.",
+        ],
+        bullets: [
+          "Where exactly will my luggage be kept, and who has access to it",
+          "Is each bag tagged or recorded against my name",
+          "What happens if I return earlier or later than planned",
+          "What is covered if a bag is lost or damaged, and up to what value",
+          "How much notice do you need to return my luggage",
+        ],
+      },
+      {
+        heading: "How much notice do you need to get bags back",
+        paragraphs: [
+          "Walk in counters and bag drop shops give instant access during opening hours, which is their main advantage. Collection based storage works to a booked delivery slot, so you plan ahead. If you are flying back into London, arrange delivery for the day after you land instead of the same evening, in case your flight is delayed. If you know you will need one particular bag early, pack it separately and tell the provider so it can be returned on its own.",
+        ],
+      },
+      {
+        heading: "Luggage storage for different situations",
+        paragraphs: [
+          "The best option depends on why you are storing.",
+        ],
+        bullets: [
+          "Students going home for the summer: collection based storage, booked before the end of term rush",
+          "Between two tenancies: collection based storage with delivery to the new address",
+          "A long trip abroad: collection based storage, combined with boxes if you are giving up your room",
+          "A weekend away with one extra bag: a bag drop shop or station counter",
+          "A layover of a few hours: station or airport left luggage",
+        ],
+      },
+      {
+        heading: "A simple packing checklist for stored luggage",
+        paragraphs: [
+          "Suitcases are designed for travel, not for sitting still for months, so a little preparation helps. Empty every pocket. Close zips fully and use the straps inside to stop the contents shifting. Put shoes in bags so they do not mark clothes. Add a sheet of paper inside the lid with your name and phone number in case an outer label comes off. Lock the case if it has a lock and keep the key or code with you. For soft bags and rucksacks, tuck in loose straps so they cannot catch during handling. If you are storing boxes as well, see [box storage in London](/box-storage-london).",
+        ],
+      },
+      {
         heading: "Before you store your luggage",
         paragraphs: [
           "Whatever you choose, keep your passport, visa documents, medication, laptop and valuables with you. Wash and dry clothes before packing, remove food and liquids, and label each case. Our guide to [what not to put in storage in the UK](/blog/what-not-to-put-in-storage-in-the-uk) has a full list.",
@@ -204,8 +293,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "How student summer storage works in London: when to book, what to pack, what it depends on and how to get your belongings back for the new term.",
     excerpt:
       "Halls close in June and your new room starts in September. Here is how to deal with everything you own in between.",
-    datePublished: DATE,
-    readMinutes: 5,
+    datePublished: "2026-12-09",
+    readMinutes: 7,
     image: {
       src: "/images/student-storage-london/summer-student-storage.webp",
       alt: "Student belongings packed in boxes for summer storage in London",
@@ -262,6 +351,51 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "How much does student summer storage cost",
+        paragraphs: [
+          "The price depends on three things: how much you store, how long for, and where it is collected from and delivered to. A few boxes and a suitcase for ten weeks will cost far less than the contents of a studio for four months. Ask for a quote that includes collection and delivery so there are no surprises, and compare it with the real cost of the alternatives: extra airline baggage, a courier, or several train journeys with heavy bags.",
+          "Sharing a booking with flatmates can make the collection more efficient, since one van visit covers everyone. Keep each person's items clearly labelled.",
+        ],
+      },
+      {
+        heading: "A simple timeline for the end of term",
+        paragraphs: [
+          "Working backwards from your move out date keeps things calm during exam season.",
+        ],
+        bullets: [
+          "Four weeks before: get a quote and book your collection date",
+          "Two weeks before: collect boxes and tape, and start packing books and winter clothes",
+          "One week before: pack the kitchen items you can live without and confirm access with your halls",
+          "Two days before: pack bedding and remaining clothes, leaving one bag for travel",
+          "Collection day: have everything labelled and together in your room",
+          "After collection: clean the room and return your keys",
+        ],
+      },
+      {
+        heading: "Rules in halls of residence",
+        paragraphs: [
+          "Every hall has its own move out rules. Some limit the hours when vans can load, some require you to tell reception about a collection, and many have narrow corridors and small lifts. Check your accommodation's move out guidance and pass the details on when you book. If your hall has a fixed checkout time, make sure the collection is booked comfortably before it. Private student blocks often have a concierge who can advise where a van may stop.",
+        ],
+      },
+      {
+        heading: "International students",
+        paragraphs: [
+          "If you are flying home, storage is usually far cheaper and easier than shipping. Airlines charge heavily for extra bags, and couriers charge by weight and size. Store everything you will not need over the summer and travel with a normal baggage allowance. Keep your passport, visa or eVisa details, university letters and any documents you need for re entry with you, never in storage. If you are not sure of your new address before you leave, book the collection now and confirm the delivery address by email once your housing is arranged.",
+        ],
+      },
+      {
+        heading: "Year abroad and placement years",
+        paragraphs: [
+          "Students on a year abroad or an industrial placement face a longer gap, often twelve months or more. The same service works, with a longer storage term. Pack more carefully for a long period: use strong boxes, avoid anything that can leak or perish, and list the contents so you remember what you have when you come back. Our [long term storage in London](/long-term-storage-london) page explains how longer terms work, and [storage while abroad](/storage-while-abroad-london) covers leaving the country.",
+        ],
+      },
+      {
+        heading: "Insurance and valuables",
+        paragraphs: [
+          "Check what cover is included with any storage service and what its limits are. For expensive items such as a laptop, camera or musical instrument, the simplest approach is to take them home with you. If you must store something valuable, tell your provider in advance and keep the receipt and a photo.",
+        ],
+      },
+      {
         heading: "Sharing with flatmates",
         paragraphs: [
           "Booking one collection for a whole flat is often easier than several separate ones. Label every box with the owner's name so that delivery in September is simple, especially if you are moving to different addresses.",
@@ -300,8 +434,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "Step by step advice on packing boxes for storage: choosing boxes, protecting fragile items, labelling and stacking so everything comes back in good order.",
     excerpt:
       "Good packing protects your belongings and saves space. These are the habits that make the biggest difference.",
-    datePublished: DATE,
-    readMinutes: 5,
+    datePublished: "2026-12-08",
+    readMinutes: 7,
     image: {
       src: "/images/moving-services/moving-services-packing-loading.webp",
       alt: "Boxes being packed and loaded carefully for storage",
@@ -361,6 +495,64 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "What you will need",
+        paragraphs: [
+          "Gather everything before you start so you are not hunting for tape halfway through a room.",
+        ],
+        bullets: [
+          "Double walled boxes in small, medium and large sizes",
+          "Strong packing tape and a tape dispenser",
+          "Packing paper and bubble wrap",
+          "A thick marker pen and plain labels",
+          "Resealable bags for screws, cables and small parts",
+          "Old towels or sheets for padding",
+        ],
+      },
+      {
+        heading: "Pack one room at a time",
+        paragraphs: [
+          "Mixing rooms is the main reason people cannot find things later. Start with the room you use least, finish it completely and label it before moving on. Within a room, pack by category: all books together, all cables together, all glasses together. Keep the contents of one drawer or shelf in one box where you can, and write that on the label. It makes unpacking almost automatic.",
+        ],
+      },
+      {
+        heading: "Books, papers and files",
+        paragraphs: [
+          "Books are heavier than they look. Use small boxes only and lay books flat or stand them spine down, never with the spine facing up, which damages the binding. Fill gaps with paper so they cannot slide. Keep important papers in plastic wallets or archive boxes with lids. If you have business records that must be kept for years, [archive storage in London](/archive-storage-london) is designed for them.",
+        ],
+      },
+      {
+        heading: "Kitchen items",
+        paragraphs: [
+          "Kitchens take the longest to pack. Wrap glasses individually and stand them upright. Nest pans with paper between them. Wrap knives in card or a tea towel and mark the box clearly. Tape lids to their containers. Small appliances such as kettles, toasters and blenders should be emptied, cleaned, dried and packed in their original boxes if you still have them. Never pack opened food, oil, cleaning liquids or gas canisters.",
+        ],
+      },
+      {
+        heading: "Electronics and cables",
+        paragraphs: [
+          "Take a photo of how cables are connected before you unplug anything. Put the cables, remote control and any fixings for each device in one labelled bag and pack it in the same box as the device. Original packaging is ideal for televisions and monitors. If you no longer have it, wrap the screen in a soft blanket, protect the front with card and store it upright, never flat. Remove batteries from remotes and gadgets, since they can leak over time.",
+        ],
+      },
+      {
+        heading: "Common packing mistakes",
+        paragraphs: [
+        ],
+        bullets: [
+          "Overfilling large boxes with heavy items",
+          "Leaving boxes half empty so they crush when stacked",
+          "Writing the label only on the top of the box",
+          "Using newspaper directly on white china, where the ink can transfer",
+          "Packing damp towels, shoes or tents",
+          "Sealing boxes with string, masking tape or interlocked flaps",
+        ],
+      },
+      {
+        heading: "How to stack boxes safely",
+        paragraphs: [
+          "If you are stacking boxes at home before collection, put the heaviest and strongest at the bottom and the lightest on top. Keep stacks no higher than shoulder height so they cannot topple, and keep fragile boxes on top and clearly visible. Leave a clear path to the door, and group boxes by room so the labels face outward. A tidy stack speeds up loading and makes it less likely that anything is missed or damaged on the day.",
+          "For long term storage, avoid resting boxes directly against an outside wall or on a bare garage floor at home, where damp can creep in. A pallet, a shelf or even a sheet of card underneath makes a real difference.",
+        ],
+      },
+      {
         heading: "Need help",
         paragraphs: [
           "If you are short of time, our [packing services in London](/packing-services-london) team can pack for you before collection. For a few boxes on their own, see [box storage in London](/box-storage-london). Furniture needs different preparation, covered in [how to pack furniture for storage](/blog/how-to-pack-furniture-for-storage).",
@@ -399,8 +591,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "What to do with your belongings when your old tenancy ends before the new one begins. A practical plan for London renters facing a gap between homes.",
     excerpt:
       "Your tenancy ends on the 30th and the new one starts on the 12th. Here is how London renters bridge the gap.",
-    datePublished: DATE,
-    readMinutes: 4,
+    datePublished: "2026-12-07",
+    readMinutes: 7,
     image: {
       src: "/images/moving-services/moving-services-team-working.webp",
       alt: "Team moving a renter's belongings into storage between tenancies",
@@ -449,6 +641,61 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "How much notice do you need",
+        paragraphs: [
+          "The more notice you give, the more choice of dates and times you will have. Two weeks is comfortable. A few days is often still possible outside the busiest periods, which are the end of each month, the end of June and the weeks around the start of the university year. If your tenancy end date is fixed, book the collection as soon as you have it, even if you have not found your next home yet.",
+        ],
+      },
+      {
+        heading: "Protecting your deposit",
+        paragraphs: [
+          "An empty flat is far easier to clean and inspect. Having your belongings collected a day or two before checkout gives you time to clean properly, fill small holes if your agreement asks for it, defrost the freezer and take dated photos of every room. Compare the flat against the inventory from the start of the tenancy. Leaving bags or furniture behind is a common reason for deductions, so arrange for anything unwanted to be removed or donated before the inspection.",
+        ],
+      },
+      {
+        heading: "What it costs compared with the alternatives",
+        paragraphs: [
+          "Renters usually weigh storage against three other choices, and each has a hidden cost.",
+        ],
+        bullets: [
+          "Overlapping tenancies: you pay double rent for the overlap, which in London quickly becomes a large sum",
+          "Hiring a van twice: two hire fees, fuel, charges and two days of lifting",
+          "Using friends or family: free in money, but it uses up space and goodwill, and you still move everything twice",
+          "Selling furniture and buying again: often the most expensive option of all",
+        ],
+      },
+      {
+        heading: "Where to stay during the gap",
+        paragraphs: [
+          "With your belongings safely stored, you only need a bed and a bag. Friends and family are the obvious choice. Short lets, a spare room or a budget hotel can cover a gap of a week or two. Tell your employer, bank and anyone sending you post that your address is changing, and consider a mail redirection so nothing important goes to the old flat.",
+        ],
+      },
+      {
+        heading: "If you are moving in with a partner or flatmates",
+        paragraphs: [
+          "A gap between tenancies is a good moment to deal with duplicates. Two households often mean two sofas, two beds and two sets of kitchen equipment. Rather than deciding in a hurry on moving day, store the spare items for a few months and decide once you have lived in the new place. See [furniture storage in London](/furniture-storage-london) for larger pieces and [box storage in London](/box-storage-london) for the rest.",
+        ],
+      },
+      {
+        heading: "A checklist for the last week",
+        paragraphs: [
+        ],
+        bullets: [
+          "Confirm collection and checkout times",
+          "Pack a suitcase for the gap and keep it separate",
+          "Defrost the freezer and empty the fridge",
+          "Take meter readings and photos",
+          "Cancel or move broadband, energy and council tax",
+          "Hand back every set of keys and get a receipt",
+        ],
+      },
+      {
+        heading: "What can and cannot go into storage",
+        paragraphs: [
+          "Most household belongings can be stored without any difficulty: furniture, boxes, bikes, books, kitchenware and clothes. A few things cannot. Food, plants, liquids, gas bottles, paint and anything flammable must stay out. So should cash, jewellery, passports and essential documents, which should remain with you. Fridges and freezers need to be defrosted and dried, and washing machines drained. Our guide to [what not to put in storage in the UK](/blog/what-not-to-put-in-storage-in-the-uk) lists the details, and [how to prepare for storage collection day](/blog/how-to-prepare-for-storage-collection-day) covers the last few days before the van arrives.",
+        ],
+      },
+      {
         heading: "Storage or a second move",
         paragraphs: [
           "Some renters move everything to a friend's or family home, then move it all again. That is two van hires, two days of lifting and a lot of favours. Storage usually costs less effort and often less money. If you only have suitcases, [luggage storage in London](/luggage-storage-london) may be enough. For a full flat, see [moving house storage in London](/moving-house-storage-london).",
@@ -487,8 +734,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "How to prepare, wrap and store a mattress and bed frame so they come out of storage clean, dry and in good shape. Simple steps for London households.",
     excerpt:
       "A mattress is one of the easiest things to damage in storage and one of the most expensive to replace. Store it the right way.",
-    datePublished: DATE,
-    readMinutes: 4,
+    datePublished: "2026-12-06",
+    readMinutes: 7,
     image: {
       src: "/images/warehouse-storage/secure-warehouse.webp",
       alt: "Wrapped furniture and mattresses stored in a clean London warehouse",
@@ -543,6 +790,55 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "Different mattress types need different care",
+        paragraphs: [
+          "Not all mattresses behave the same way in storage.",
+        ],
+        bullets: [
+          "Memory foam: store flat only. Storing it on its side for a long time can cause the foam to shift and lose its shape",
+          "Pocket sprung: best stored flat. Short periods on its side are fine if it is well supported",
+          "Hybrid: treat as memory foam and keep it flat",
+          "Latex: heavy and flexible, so it must lie flat on an even surface",
+          "Futons and rollable mattresses: follow the maker's guidance, as some are designed to be rolled",
+        ],
+      },
+      {
+        heading: "How long can a mattress stay in storage",
+        paragraphs: [
+          "A clean, dry, properly bagged mattress can be stored for a year or more without problems. The risks are moisture, pressure and time spent in the wrong position. For storage beyond a few months, flat storage with nothing on top matters more than anything else. If your storage is for an open ended period, mention the mattress type when you ask for a quote so it can be planned for.",
+        ],
+      },
+      {
+        heading: "Moving a mattress without damaging it",
+        paragraphs: [
+          "Most damage happens during carrying, not during storage. Two people should carry a double or larger mattress. Use the bag, not the fabric handles, to take the weight where possible, since handles are meant for positioning and can tear. Avoid bending it around tight corners. On narrow staircases, carry it upright on its long edge and tilt it at the turns. Never tie a mattress to a car roof, where rain, wind and straps can all cause damage.",
+        ],
+      },
+      {
+        heading: "Children's beds, cots and bunk beds",
+        paragraphs: [
+          "Cots and bunk beds have many small parts and safety fittings. Keep the instructions if you have them, or download a copy before you take the bed apart. Bag and label the fittings for each bed separately. Cot mattresses should be cleaned, dried and bagged just like a full size one. Check current safety advice before reusing an older cot mattress for a new baby.",
+        ],
+      },
+      {
+        heading: "When you take it out of storage",
+        paragraphs: [
+          "Remove the bag and let the mattress air in a ventilated room for a few hours before making the bed. A new smell from the bag fades quickly. Check both sides, then rotate or turn it as the maker recommends. Rebuild the frame using your photo and the labelled bag of fittings, and tighten every bolt again after a week of use, since they settle.",
+        ],
+      },
+      {
+        heading: "Is it worth storing an old mattress",
+        paragraphs: [
+          "Mattresses do not last forever. Many makers suggest replacing one after around eight to ten years. If yours is near that age, sagging or uncomfortable, it may be better to recycle it and buy a new one when you move in. Storing only the bed frame takes less space and reduces your storage cost.",
+        ],
+      },
+      {
+        heading: "Where a mattress should not be stored",
+        paragraphs: [
+          "Garages, sheds, lofts and cellars are the worst places for a mattress. They are prone to damp, big changes in temperature and pests, and a mattress absorbs moisture and smells easily. If you are keeping it at home, choose a dry spare room and lay it flat on a clean surface. If you do not have that space, a clean indoor warehouse is a far safer choice than an outbuilding.",
+        ],
+      },
+      {
         heading: "Storing a bed with KXH",
         paragraphs: [
           "Beds and mattresses are among the most common items in [furniture storage in London](/furniture-storage-london). Tell us the mattress size and whether the frame will be dismantled when you request a quote. For more on other pieces, read [how to pack furniture for storage](/blog/how-to-pack-furniture-for-storage). If you are storing a whole bedroom or home, see [household storage in London](/household-storage-london).",
@@ -581,8 +877,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "How to store clothes long term without damp, creases or moths. What to wash, how to fold or hang, which containers to use and what to avoid.",
     excerpt:
       "Winter coats, occasion wear and clothes you are keeping for later all store well if you prepare them properly.",
-    datePublished: DATE,
-    readMinutes: 4,
+    datePublished: "2026-12-05",
+    readMinutes: 7,
     image: {
       src: "/images/warehouse-storage/pickup-delivery.webp",
       alt: "Boxes of clothing being collected for long term storage",
@@ -638,6 +934,64 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "Step by step: preparing a wardrobe for storage",
+        paragraphs: [
+          "Follow the same order each time and nothing gets missed.",
+        ],
+        bullets: [
+          "Sort: decide what to keep, donate, sell or recycle",
+          "Repair: sew on buttons and fix hems before storing, not after",
+          "Clean: wash or dry clean every item",
+          "Dry: leave items to air for a day after washing or ironing",
+          "Pack: fold or hang as suits the fabric",
+          "Label: note the season, owner and contents on each box",
+        ],
+      },
+      {
+        heading: "Fabric by fabric",
+        paragraphs: [
+          "Different materials need slightly different handling.",
+        ],
+        bullets: [
+          "Wool and cashmere: clean, fold and store with cedar. Never hang knitwear",
+          "Silk: wrap in acid free tissue and keep away from light",
+          "Leather and suede: clean, condition and store in a cloth cover with space around it",
+          "Denim and cotton: fold neatly. These are the most forgiving fabrics",
+          "Down jackets: store loosely in a large breathable bag, not compressed",
+          "Occasion wear and suits: hang in a full length garment bag",
+        ],
+      },
+      {
+        heading: "Wedding dresses and special pieces",
+        paragraphs: [
+          "A wedding dress, a christening gown or an heirloom garment deserves extra care. Have it professionally cleaned first, since invisible marks from drinks or perfume darken with time. Store it in an acid free box with acid free tissue padding the folds, or in a breathable garment bag. Avoid ordinary plastic covers from the dry cleaner, which are meant for the journey home, not for years of storage.",
+        ],
+      },
+      {
+        heading: "Children's clothes",
+        paragraphs: [
+          "Families often keep clothes for a younger child. Sort them by age and season, wash them well and label each box clearly, for example age 2 to 3, winter. Check elastic and fastenings when they come back out, as elastic can perish over several years. Storing by size means you can ask for exactly the box you need when the next child grows into it.",
+        ],
+      },
+      {
+        heading: "How long can clothes stay in storage",
+        paragraphs: [
+          "Clean, dry clothes in sealed containers can be stored for years. For very long periods it is good practice to refold items once a year so creases do not become permanent, and to replace cedar or lavender as it loses its scent. With a collection and delivery service you can ask for a box back, refresh it and send it in again with your next seasonal swap.",
+        ],
+      },
+      {
+        heading: "When clothes come out of storage",
+        paragraphs: [
+          "Unpack as soon as you can and give everything a shake. Hang items in a ventilated room for a few hours. Most creases drop out on their own or with a steamer. Wash anything that has been stored for more than a season before wearing it, and check wool items carefully for any sign of moth damage before returning them to your wardrobe.",
+        ],
+      },
+      {
+        heading: "Mistakes that ruin stored clothes",
+        paragraphs: [
+          "Most damage is avoidable. The usual causes are packing items that are not completely dry, leaving clothes in dry cleaning plastic, hanging heavy knitwear, overfilling boxes so that everything is crushed, and storing in a damp loft or garage. Avoid those five and your clothes will come out much as they went in.",
+        ],
+      },
+      {
         heading: "Where to store",
         paragraphs: [
           "Lofts, sheds and garages go through big swings in temperature and can be damp. A clean, dry indoor space is better. If you are short of room at home, [box storage in London](/box-storage-london) lets you store a few boxes with collection and delivery, and [long term storage in London](/long-term-storage-london) suits clothes you will not need for a year or more. For more on preparing boxes, read [how to pack boxes for storage](/blog/how-to-pack-boxes-for-storage).",
@@ -676,8 +1030,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "Practical storage ideas for small London flats that do not need drilling or a landlord's permission, plus when off site storage is the smarter answer.",
     excerpt:
       "No loft, no garage and a landlord who will not allow shelves. These ideas create space in a small London flat.",
-    datePublished: DATE,
-    readMinutes: 4,
+    datePublished: "2026-12-04",
+    readMinutes: 7,
     image: {
       src: "/images/services/services-overview.webp",
       alt: "Neatly organised boxes ready for storage from a small London flat",
@@ -727,6 +1081,60 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "Room by room ideas",
+        paragraphs: [
+          "Each room has its own easy wins.",
+        ],
+        bullets: [
+          "Hallway: a slim shoe cabinet, a wall of hooks on an over door rack and a tray for keys and post",
+          "Kitchen: shelf risers inside cupboards, magnetic strips on the fridge side and stackable containers",
+          "Bedroom: under bed boxes, slim velvet hangers and a second rail inside the wardrobe",
+          "Bathroom: an over toilet freestanding shelf unit and a caddy that hangs from the shower",
+          "Living room: a storage ottoman, baskets on open shelves and a console table behind the sofa",
+        ],
+      },
+      {
+        heading: "Working from home in a small flat",
+        paragraphs: [
+          "A desk does not have to be permanent. A fold down table, a laptop stand that packs away or a desk that fits in an alcove keeps work from taking over the living room. Keep work items in one box or basket that can be closed and put away at the end of the day. Scan paperwork you do not need in original form and recycle the paper. Old files you must keep but never open are ideal candidates for storage outside the flat.",
+        ],
+      },
+      {
+        heading: "Bikes, suitcases and other awkward items",
+        paragraphs: [
+          "A few bulky items cause most of the frustration in small flats. Bikes block hallways, suitcases fill wardrobes and sports kit has no natural home. Nest suitcases inside each other and use the smallest for out of season clothes. Ask your building manager whether there is a bike store. If there is no good place for something you use only a few times a year, it probably should not live in the flat. [Luggage storage in London](/luggage-storage-london) and [seasonal storage in London](/seasonal-storage-london) are built for exactly these items.",
+        ],
+      },
+      {
+        heading: "What renters should check first",
+        paragraphs: [
+          "Before fixing anything to a wall, read your tenancy agreement and ask your landlord in writing. Many landlords will agree to a few shelves if you offer to make good at the end. Adhesive hooks and strips rated for the weight are a useful alternative, but test them on a hidden area first and remove them slowly to protect the paint. Keep the flat's original fittings safe if you swap anything, so you can restore them before you leave.",
+        ],
+      },
+      {
+        heading: "Sharing a flat",
+        paragraphs: [
+          "In a shared flat, storage is as much about agreement as furniture. Divide kitchen cupboards and fridge shelves clearly. Keep personal items in bedrooms and agree what can stay in shared spaces. One shared cupboard for cleaning products, tools and spare bulbs stops duplicates building up. When a flatmate moves out, clear what they leave behind quickly so it does not become permanent clutter.",
+        ],
+      },
+      {
+        heading: "A weekend plan to reclaim your space",
+        paragraphs: [
+        ],
+        bullets: [
+          "Saturday morning: empty one cupboard at a time and sort into keep, donate, sell and store",
+          "Saturday afternoon: take donations to a charity shop and list items for sale",
+          "Sunday morning: fit under bed boxes, hooks and shelf risers",
+          "Sunday afternoon: box up off season items and book a collection for storage",
+        ],
+      },
+      {
+        heading: "A simple test for every item",
+        paragraphs: [
+          "When you are unsure about something, ask three questions. Have I used it in the last twelve months? Would I buy it again today? Does it need to be within reach? If the answer to the first two is no, let it go. If you want to keep it but it does not need to be within reach, it belongs in storage, not in your living room.",
+        ],
+      },
+      {
         heading: "Keep it that way",
         paragraphs: [
           "Once the flat feels clear, adopt a simple rule: when something new comes in, something old goes out or goes into storage. A ten minute tidy at the end of each week stops the build up returning.",
@@ -765,8 +1173,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "When online sellers in London should move stock out of the spare room, what to look for in stock storage and how to keep inventory organised.",
     excerpt:
       "Stock in the hallway, packaging in the bedroom. Here is how London's online sellers know it is time for proper storage.",
-    datePublished: DATE,
-    readMinutes: 5,
+    datePublished: "2026-12-03",
+    readMinutes: 7,
     image: {
       src: "/images/ecommerce-storage/ecommerce-storage-london.webp",
       alt: "Ecommerce stock organised on shelves in a London storage warehouse",
@@ -830,6 +1238,56 @@ export const blogPostsDec2026: BlogPostData[] = [
         ],
       },
       {
+        heading: "What does stock storage cost",
+        paragraphs: [
+          "Costs depend on how much space your stock takes, how long it stays and how often you need it moved. A few cartons cost far less than several pallets. When comparing options, include the costs people forget: the rent on a commercial unit also brings business rates, utilities, insurance and a lease commitment, while a spare room at home has a cost in lost living space and in stock damaged by everyday life. Storage that scales up and down with your sales is often the cheapest choice for a growing shop.",
+        ],
+      },
+      {
+        heading: "Preparing stock for storage",
+        paragraphs: [
+          "Stock that is well prepared is quicker to find and less likely to be damaged.",
+        ],
+        bullets: [
+          "Use strong cartons of consistent sizes so they stack safely",
+          "Pack one product and variant per carton wherever possible",
+          "Label two sides with product name, variant, quantity and a carton number",
+          "Keep fragile or high value lines in clearly marked cartons",
+          "Protect clothing and textiles in sealed bags inside the carton",
+          "Never store perishable, flammable or restricted goods without checking first",
+        ],
+      },
+      {
+        heading: "Planning for peak season",
+        paragraphs: [
+          "For most sellers the weeks before Christmas, Black Friday and seasonal events bring the biggest stock deliveries of the year. Plan storage before the stock arrives, not after it is blocking your hallway. Order early, store the bulk and draw it down in stages. After the peak, return what did not sell to storage so it is out of the way until the next season. This rhythm also helps cash flow, because you can buy in bulk when suppliers offer better prices.",
+        ],
+      },
+      {
+        heading: "Keeping track of what you hold",
+        paragraphs: [
+          "A simple spreadsheet is enough for most small sellers. List each carton number, what is in it, the quantity and whether it is at home or in storage. Update it every time stock moves. Do a quick count against the sheet each quarter. Accurate records stop you selling items you do not have, and they make accounts and tax returns much easier at the end of the year.",
+        ],
+      },
+      {
+        heading: "Returns, samples and packaging",
+        paragraphs: [
+          "Stock is not the only thing that fills a seller's home. Returned items waiting to be checked, product samples, photo props, flat packed boxes and rolls of packaging take up a surprising amount of room. Keep a small working supply at home and store the rest. Packaging bought in bulk is much cheaper per unit, and storing it means you can take advantage of that without living among cardboard.",
+        ],
+      },
+      {
+        heading: "Market traders and makers",
+        paragraphs: [
+          "The same approach works for market stall holders, craft sellers and makers. Gazebos, tables, display stands and stock that only come out at weekends or for seasonal markets can be stored between events and delivered when needed. Read more about [event equipment storage in London](/event-equipment-storage-london) and [commercial storage in London](/commercial-storage-london).",
+        ],
+      },
+      {
+        heading: "Questions to ask before you commit",
+        paragraphs: [
+          "Ask how much notice is needed to get stock back, whether you can add or remove cartons as sales change, what the minimum term is and how you will be billed. Clear answers at the start avoid problems in your busiest weeks.",
+        ],
+      },
+      {
         heading: "Getting started with KXH",
         paragraphs: [
           "Tell us what you sell, roughly how many cartons or pallets you hold and how often you need stock back. We will explain how [business storage in London](/business-storage-london) would work for you and provide a quote based on your details.",
@@ -868,8 +1326,8 @@ export const blogPostsDec2026: BlogPostData[] = [
       "A simple checklist for the week before your storage collection in London: packing, access, parking and paperwork, so the day runs quickly and smoothly.",
     excerpt:
       "A smooth collection is mostly decided before the van arrives. Use this checklist in the week leading up to it.",
-    datePublished: DATE,
-    readMinutes: 4,
+    datePublished: "2026-12-02",
+    readMinutes: 7,
     image: {
       src: "/images/kxh-collection-delivery-london.webp",
       alt: "KXH van and team arriving for a storage collection in London",
@@ -931,6 +1389,50 @@ export const blogPostsDec2026: BlogPostData[] = [
         heading: "Keep your own record",
         paragraphs: [
           "Take photos of furniture and anything valuable before collection, and keep your numbered box list. When you want items back, this record makes it easy to ask for exactly what you need.",
+        ],
+      },
+      {
+        heading: "What the team will do on the day",
+        paragraphs: [
+          "Knowing what to expect makes the day easier. The team arrives within the agreed time window and walks through the property with you to see what is being collected. Furniture is protected and carried out first or last depending on how the van is being loaded, and boxes are stacked by weight. Everything is loaded so that it cannot move in transit. Before leaving, the team checks with you that nothing has been missed. From there your belongings go to the warehouse.",
+        ],
+      },
+      {
+        heading: "Items that need special attention",
+        paragraphs: [
+          "Tell your storage provider in advance if you have any of the following, as they may need extra people, time or materials.",
+        ],
+        bullets: [
+          "Pianos, safes and other very heavy items",
+          "Large mirrors, glass tables and framed artwork",
+          "Televisions and monitors without original packaging",
+          "American style fridge freezers and range cookers",
+          "Antique or high value furniture",
+          "Anything that will not fit through the door without being dismantled",
+        ],
+      },
+      {
+        heading: "If you live in a flat",
+        paragraphs: [
+          "Flats need a little more planning than houses. Measure the lift if you have large furniture, and check its weight limit. Ask the building manager whether lift protection is required and whether moves are restricted to certain hours. If there is no lift, tell your provider which floor you are on and how many flights there are. Let neighbours know there will be some activity in the stairwell, and prop doors open only where it is safe and permitted.",
+        ],
+      },
+      {
+        heading: "If you cannot be there",
+        paragraphs: [
+          "If work or travel means you cannot attend, choose someone you trust and brief them properly. Give them the list of what is going, show them the items if you can, and make sure they have keys, your phone number and any access codes. Separate the items that are staying and mark them clearly. Ask them to do the final walk round of each room before the team leaves.",
+        ],
+      },
+      {
+        heading: "Weather and timing",
+        paragraphs: [
+          "London weather is unpredictable, and collections go ahead in rain. Keep a few old towels by the door for wet floors, and make sure boxes are sealed on top so a short carry to the van does not let water in. Morning collections are less affected by traffic. If you have a fixed deadline, such as a checkout inspection or a flight, leave plenty of time between the collection and the deadline.",
+        ],
+      },
+      {
+        heading: "After collection",
+        paragraphs: [
+          "Once the van has gone, do one more check of cupboards, the loft, the balcony and behind doors. Keep your box list, photos and booking confirmation together in one place. Note your storage end date or review date in your calendar. When you are ready for your belongings, contact your provider with the delivery address and your preferred dates, and say whether you want everything or only part of your storage. For gaps between homes, see [moving house storage in London](/moving-house-storage-london).",
         ],
       },
       {
