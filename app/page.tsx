@@ -264,7 +264,7 @@ export default async function HomePage() {
                 <section className="border-b border-slate-200/70 bg-white py-10">
                     <div className="mx-auto grid max-w-screen-xl grid-cols-2 gap-6 px-4 text-center sm:px-6 lg:grid-cols-3 lg:px-8">
                         {[
-                            { big: "5.0★", small: "Google rating from 50 reviews" },
+                            { big: "5.0★", small: "Google rating from 54 reviews" },
                             { big: "24/7", small: "Open 24 hours, 7 days a week" },
                             { big: "Door to door", small: "Collection and return across London" },
                         ].map((s) => (
