@@ -8,6 +8,11 @@ import { longTerm } from "./long-term";
 import { renovation } from "./renovation";
 import { seasonal } from "./seasonal";
 import { shortTerm } from "./short-term";
+import { northLondon } from "./north-london";
+import { southLondon } from "./south-london";
+import { westLondon } from "./west-london";
+import { centralLondon } from "./central-london";
+import { luggage } from "./luggage";
 import type { SeoLandingData } from "../seo-types";
 
 export const seoLandingPages: SeoLandingData[] = [
@@ -21,6 +26,11 @@ export const seoLandingPages: SeoLandingData[] = [
   downsizing,
   boxStorage,
   abroad,
+  northLondon,
+  southLondon,
+  westLondon,
+  centralLondon,
+  luggage,
 ];
 
 export function buildLandingMetadata(page: SeoLandingData) {
