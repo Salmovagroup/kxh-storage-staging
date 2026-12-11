@@ -58,3 +58,34 @@ export async function fetchNominatim(query: string): Promise<NominatimResult[]> 
     if (!res.ok) return [];
     return res.json();
 }
+
+export type AddressSuggestion = { id: string; address: string };
+
+// Full UK address lookup. Returns enabled: false when the lookup service is
+// not configured, so callers can fall back to fetchNominatim.
+export async function fetchAddressSuggestions(
+    query: string
+): Promise<{ enabled: boolean; suggestions: AddressSuggestion[] }> {
+    try {
+        const res = await fetch(`/api/address-lookup?q=${encodeURIComponent(query)}`);
+        if (!res.ok) return { enabled: false, suggestions: [] };
+        const data = await res.json();
+        return {
+            enabled: Boolean(data?.enabled),
+            suggestions: Array.isArray(data?.suggestions) ? data.suggestions : [],
+        };
+    } catch {
+        return { enabled: false, suggestions: [] };
+    }
+}
+
+export async function fetchAddressById(id: string): Promise<NominatimResult | null> {
+    try {
+        const res = await fetch(`/api/address-lookup?id=${encodeURIComponent(id)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.displayName ? (data as NominatimResult) : null;
+    } catch {
+        return null;
+    }
+}
