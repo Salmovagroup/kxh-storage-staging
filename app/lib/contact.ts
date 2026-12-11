@@ -19,6 +19,5 @@ export const CONTACT_NUMBERS: ContactNumber[] = [
 
 export const CONTACT_EMAILS: string[] = [
   "hello@kxhlogistics.co.uk",
-  "support@kxhlogistics.co.uk",
-  "info@kxhlogistics.co.uk",
+  "help.kxhlogistics@gmail.com",
 ];

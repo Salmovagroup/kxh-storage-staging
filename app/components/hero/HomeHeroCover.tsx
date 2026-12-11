@@ -168,7 +168,7 @@ export default function HomeHeroCover() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm backdrop-blur transition hover:bg-white/20"
-                            aria-label="Rated 5.0 from 50 Google reviews"
+                            aria-label="Rated 5.0 from 54 Google reviews"
                         >
                             <span className="font-bold">Google</span>
                             <span className="flex">
@@ -177,7 +177,7 @@ export default function HomeHeroCover() {
                                 ))}
                             </span>
                             <span className="font-semibold">5.0</span>
-                            <span className="text-slate-300">(50 reviews)</span>
+                            <span className="text-slate-300">(54 reviews)</span>
                         </a>
                     </div>
                 </div>
