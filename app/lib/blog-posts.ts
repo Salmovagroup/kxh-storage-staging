@@ -1,8 +1,10 @@
 import type { BlogPostData } from "./seo-types";
+import { blogPostsDec2026 } from "./blog-posts-dec-2026";
 
 const DATE = "2026-11-19";
 
 export const blogPosts: BlogPostData[] = [
+  ...blogPostsDec2026,
   {
     slug: "what-affects-the-cost-of-storage-in-london",
     title: "What Affects the Cost of Storage in London?",

@@ -149,7 +149,8 @@ export const eastLondon: SeoLandingData = {
     { href: "/business-storage-london", label: "Business storage London" },
     { href: "/student-storage-london", label: "Student storage London" },
     { href: "/ecommerce-storage-london", label: "Ecommerce storage London" },
-    { href: "/moving-house-storage-london", label: "Moving house storage" },
+    { href: "/storage-north-london", label: "Storage in North London" },
+    { href: "/storage-central-london", label: "Storage in Central London" },
     { href: "/services", label: "All KXH services" },
   ],
 };

@@ -152,6 +152,7 @@ export const abroad: SeoLandingData = {
     },
   ],
   related: [
+    { href: "/luggage-storage-london", label: "Luggage storage London" },
     { href: "/long-term-storage-london", label: "Long term storage London" },
     { href: "/furniture-storage-london", label: "Furniture storage London" },
     { href: "/household-storage-london", label: "Household storage London" },

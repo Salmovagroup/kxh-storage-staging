@@ -103,6 +103,12 @@ export const collectionDelivery: SeoLandingData = {
         "Request a quote online and tell us what you want to store, where we are collecting from and when you need the service. If you prefer to talk it through, call the office or mobile number on this page. We will confirm the details and agree a collection date that suits you.",
       ],
     },
+    {
+      heading: "London areas we cover",
+      paragraphs: [
+        "We collect and deliver across London. Read more about [storage in Central London](/storage-central-london), [storage in North London](/storage-north-london), [storage in East London](/storage-east-london), [storage in South London](/storage-south-london) and [storage in West London](/storage-west-london). If you only need to store suitcases and bags, see [luggage storage in London](/luggage-storage-london).",
+      ],
+    },
   ],
   faqs: [
     {
