@@ -10,6 +10,7 @@ import {
     BriefcaseBusiness,
     Building2,
     ChevronDown,
+    BookOpen,
     CircleHelp,
     FileText,
     Home,
@@ -198,6 +199,11 @@ const boroughServices = [
 ];
 
 const informationItems = [
+    {
+        href: "/blog",
+        label: "Blog",
+        icon: BookOpen,
+    },
     {
         href: "/faqs",
         label: "FAQs",
