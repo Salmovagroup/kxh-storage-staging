@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const res = await fetch(
-      `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q + ' London')}&format=jsonv2&polygon_geojson=1&addressdetails=1`,
+      `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&addressdetails=1&countrycodes=gb&limit=10&viewbox=-0.51,51.70,0.34,51.28&bounded=0`,
       {
         headers: {
           // REQUIRED by Nominatim policy

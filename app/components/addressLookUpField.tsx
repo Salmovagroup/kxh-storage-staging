@@ -7,31 +7,6 @@ import {
     NominatimResult,
 } from "../lib/address";
 
-const LONDON_KEYWORDS = [
-  "london",
-  "city of westminster",
-  "city of london",
-  "greater london",
-];
-
-function isLondon(item: any) {
-  const addr = item.address || {};
-
-  const fields = [
-    addr.city,
-    addr.town,
-    addr.county,
-    addr.state,
-    addr.state_district,
-    item.display_name,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  return LONDON_KEYWORDS.some((k) => fields.includes(k));
-}
-
 export function AddressLookupField({
     value,
     onValueChange,
@@ -77,7 +52,7 @@ export function AddressLookupField({
                 setUkSuggestions([]);
 
                 const results = await fetchNominatim(`${q}`);
-                const filtered = (results ?? []).filter(isLondon);
+                const filtered = results ?? [];
 
                 setSuggestions(filtered);
                 setSearched(true);

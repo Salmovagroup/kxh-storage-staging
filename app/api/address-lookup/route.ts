@@ -11,6 +11,81 @@ function clean(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+const POSTCODES_API = "https://api.postcodes.io";
+const POSTCODE_ID_PREFIX = "pc:";
+const POSTCODE_PREFIX_REGEX = /^[A-Z]{1,2}\d[A-Z\d]?\s*(\d[A-Z]{0,2})?$/i;
+
+/**
+ * Free postcode lookup (postcodes.io, no API key). Works for any UK postcode.
+ * Suggests full postcodes from a partial one, then resolves the chosen
+ * postcode to its area and coordinates. It has no street or house level data,
+ * so the customer adds those in the existing house number field.
+ */
+async function postcodeLookup(q: string, id: string) {
+  try {
+    if (id.startsWith(POSTCODE_ID_PREFIX)) {
+      const postcode = id.slice(POSTCODE_ID_PREFIX.length);
+      const res = await fetch(
+        `${POSTCODES_API}/postcodes/${encodeURIComponent(postcode)}`,
+        { cache: "no-store" }
+      );
+      if (!res.ok) {
+        return NextResponse.json({ error: "Postcode not found" }, { status: 404 });
+      }
+      const r = (await res.json())?.result ?? {};
+      const lat = r.latitude != null ? String(r.latitude) : "";
+      const lon = r.longitude != null ? String(r.longitude) : "";
+      const isLondon = clean(r.region) === "London";
+      const district = clean(r.admin_district);
+      const city = isLondon ? "London" : district;
+
+      const area = clean(r.admin_ward);
+      const parts = [clean(r.postcode), area, isLondon ? district : "", city];
+      const displayName = parts
+        .filter((part, i) => part && parts.indexOf(part) === i)
+        .join(", ");
+
+      return NextResponse.json({
+        displayName,
+        lat,
+        lon,
+        address: {
+          suburb: area,
+          city,
+          county: clean(r.admin_county) || district,
+          postcode: clean(r.postcode),
+          country_code: "gb",
+        },
+      });
+    }
+
+    if (q.length < 3 || !POSTCODE_PREFIX_REGEX.test(q)) {
+      // Not a postcode: the form falls back to the street name search.
+      return NextResponse.json({ enabled: false, suggestions: [] });
+    }
+
+    const res = await fetch(
+      `${POSTCODES_API}/postcodes/${encodeURIComponent(q.replace(/\s+/g, ""))}/autocomplete?limit=10`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) {
+      return NextResponse.json({ enabled: false, suggestions: [] });
+    }
+    const list: string[] = (await res.json())?.result ?? [];
+    if (!list.length) {
+      return NextResponse.json({ enabled: false, suggestions: [] });
+    }
+
+    return NextResponse.json({
+      enabled: true,
+      suggestions: list.map((pc) => ({ id: `${POSTCODE_ID_PREFIX}${pc}`, address: pc })),
+    });
+  } catch (err) {
+    console.log(err);
+    return NextResponse.json({ enabled: false, suggestions: [] });
+  }
+}
+
 /**
  * UK address lookup (getAddress.io).
  *
@@ -18,18 +93,18 @@ function clean(value: unknown) {
  *   GET /api/address-lookup?id=...      -> full address in the same shape the
  *                                          booking forms already use
  *
- * When GETADDRESS_API_KEY is not set the route answers { enabled: false } and
- * the form keeps using the existing /api/geocode lookup.
+ * When GETADDRESS_API_KEY is not set the free postcode lookup above is used
+ * for postcodes, and street name searches keep using /api/geocode.
  */
 export async function GET(req: NextRequest) {
   const apiKey = process.env.GETADDRESS_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ enabled: false, suggestions: [] });
-  }
-
   const { searchParams } = new URL(req.url);
   const q = clean(searchParams.get("q"));
   const id = clean(searchParams.get("id"));
+
+  if (!apiKey || id.startsWith(POSTCODE_ID_PREFIX)) {
+    return postcodeLookup(q, id);
+  }
 
   try {
     if (id) {
