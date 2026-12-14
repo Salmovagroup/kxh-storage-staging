@@ -1,30 +1,11 @@
 import { useEffect, useState } from "react";
-import { fetchNominatim, NominatimResult } from "../lib/address";
-
-const LONDON_KEYWORDS = [
-  "london",
-  "city of westminster",
-  "city of london",
-  "greater london",
-];
-
-function isLondon(item: any) {
-  const addr = item.address || {};
-
-  const fields = [
-    addr.city,
-    addr.town,
-    addr.county,
-    addr.state,
-    addr.state_district,
-    item.display_name,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  return LONDON_KEYWORDS.some((k) => fields.includes(k));
-}
+import {
+    AddressSuggestion,
+    fetchAddressById,
+    fetchAddressSuggestions,
+    fetchNominatim,
+    NominatimResult,
+} from "../lib/address";
 
 export function AddressLookupField({
     value,
@@ -40,6 +21,7 @@ export function AddressLookupField({
     onNoResults?: () => void;
 }) {
     const [suggestions, setSuggestions] = useState<NominatimResult[]>([]);
+    const [ukSuggestions, setUkSuggestions] = useState<AddressSuggestion[]>([]);
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const [searched, setSearched] = useState(false);
@@ -49,6 +31,7 @@ export function AddressLookupField({
 
         if (!open || q.length < 3) {
             setSuggestions([]);
+            setUkSuggestions([]);
             return;
         }
 
@@ -56,13 +39,26 @@ export function AddressLookupField({
             try {
                 setLoading(true);
                 setSearched(false);
+
+                // Full UK address lookup (any postcode, inside or outside London).
+                // Falls back to the existing lookup when it is not configured.
+                const uk = await fetchAddressSuggestions(q);
+                if (uk.enabled) {
+                    setSuggestions([]);
+                    setUkSuggestions(uk.suggestions);
+                    setSearched(true);
+                    return;
+                }
+                setUkSuggestions([]);
+
                 const results = await fetchNominatim(`${q}`);
-                const filtered = (results ?? []).filter(isLondon);
+                const filtered = results ?? [];
 
                 setSuggestions(filtered);
                 setSearched(true);
             } catch {
                 setSuggestions([]);
+                setUkSuggestions([]);
                 setSearched(true);
             } finally {
                 setLoading(false);
@@ -72,10 +68,10 @@ export function AddressLookupField({
         return () => clearTimeout(t);
     }, [value, open]);
     useEffect(() => {
-        if (open && searched && !loading && suggestions.length === 0) {
+        if (open && searched && !loading && suggestions.length === 0 && ukSuggestions.length === 0) {
             onNoResults?.();
         }
-    }, [open, searched, loading, suggestions.length]);
+    }, [open, searched, loading, suggestions.length, ukSuggestions.length]);
     return (
         <div className="relative">
             <input
@@ -88,6 +84,32 @@ export function AddressLookupField({
                 placeholder={placeholder}
                 className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-800 outline-none"
             />
+
+            {open && ukSuggestions.length > 0 && (
+                <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
+                    <ul className="max-h-64 overflow-auto">
+                        {ukSuggestions.map((sug) => (
+                            <li key={sug.id}>
+                                <button
+                                    type="button"
+                                    className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-50"
+                                    onMouseDown={(e) => e.preventDefault()}
+                                    onClick={async () => {
+                                        const full = await fetchAddressById(sug.id);
+                                        if (!full) return;
+                                        onSelectAddress(full);
+                                        setOpen(false);
+                                        setUkSuggestions([]);
+                                        setSearched(false);
+                                    }}
+                                >
+                                    <div className="font-medium text-slate-900">{sug.address}</div>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
 
             {open && suggestions.length > 0 && (
                 <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
@@ -128,7 +150,7 @@ export function AddressLookupField({
                 </div>
             )}
 
-            {open && searched && !loading && suggestions.length === 0 && (
+            {open && searched && !loading && suggestions.length === 0 && ukSuggestions.length === 0 && (
                 <div className="mt-2 text-sm text-rose-600">
                     No results found. Try a postcode or a street name.
                 </div>
