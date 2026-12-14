@@ -95,7 +95,7 @@ export function AddressLookupField({
                                     className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-50"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={async () => {
-                                        const full = await fetchAddressById(sug.id);
+                                        const full = sug.result ?? (await fetchAddressById(sug.id));
                                         if (!full) return;
                                         onSelectAddress(full);
                                         setOpen(false);
@@ -104,6 +104,9 @@ export function AddressLookupField({
                                     }}
                                 >
                                     <div className="font-medium text-slate-900">{sug.address}</div>
+                                    {sug.hint && (
+                                        <div className="text-xs text-slate-500">{sug.hint}</div>
+                                    )}
                                 </button>
                             </li>
                         ))}

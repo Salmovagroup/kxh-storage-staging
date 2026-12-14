@@ -59,7 +59,13 @@ export async function fetchNominatim(query: string): Promise<NominatimResult[]> 
     return res.json();
 }
 
-export type AddressSuggestion = { id: string; address: string };
+export type AddressSuggestion = {
+    id: string;
+    address: string;
+    hint?: string;
+    // Present when the suggestion already carries the full result.
+    result?: NominatimResult;
+};
 
 // Full UK address lookup. Returns enabled: false when the lookup service is
 // not configured, so callers can fall back to fetchNominatim.
